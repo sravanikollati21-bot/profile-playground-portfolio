@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { certificates, createContactEmail, documents, profile } from './portfolio';
 describe('Portfolio authenticity and contact', () => {
-  it('does not invent missing original files or the project repository', () => {
-    expect(documents).toEqual({ photo: null, resume: null, ticTacToe: null });
+  it('shows the uploaded original photograph and does not invent the missing files or project repository', () => {
+    expect(documents.photo).toBe('/__l5e/assets-v1/45915ef3-4485-4244-b31d-3c4913d632b1/sravani.jpg');
+    expect(documents.resume).toBeNull();
+    expect(documents.ticTacToe).toBeNull();
     expect(certificates.every(c => c.url === null)).toBe(true);
   });
   it('preserves supplied certificate dates', () => {

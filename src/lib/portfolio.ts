@@ -1,3 +1,4 @@
+import photoAsset from '@/assets/sravani.jpg.asset.json';
 export const profile = {
   name: 'Kollati Sravani',
   email: 'sravanikollati21@gmail.com',
@@ -7,7 +8,7 @@ export const profile = {
 };
 // Add original document URLs and the project repository when supplied.
 export const documents: { photo: string | null; resume: string | null; ticTacToe: string | null } = {
-  photo: null, resume: null, ticTacToe: null,
+  photo: photoAsset.url, resume: null, ticTacToe: null,
 };
 export const certificates: { name: string; issuer: string; date: string; url: string | null }[] = [
   { name: 'Business Email', issuer: 'HP LIFE', date: '20 June 2025', url: null },

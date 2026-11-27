@@ -77,7 +77,7 @@ function Portfolio() {
           <div className="hero-actions"><Button asChild><a href="#projects">View My Projects<ArrowUpRight /></a></Button><ResumeButton /></div>
           <a className="contact-text" href="#contact">Contact Me <ArrowRight size={13} /></a>
         </div><div className="portrait-area">
-          <div className="portrait-frame">{documents.photo ? <img className="h-full w-full rounded-[inherit] object-cover" src={documents.photo} alt="Kollati Sravani" /> : <><span className="portrait-monogram">KS</span><span className="photo-note">Original photograph awaiting upload</span></>}</div>
+          <div className={`portrait-frame${documents.photo ? ' has-photo' : ''}`}>{documents.photo ? <img className="h-full w-full rounded-[inherit] object-cover" src={documents.photo} alt="Kollati Sravani" /> : <><span className="portrait-monogram">KS</span><span className="photo-note">Original photograph awaiting upload</span></>}</div>
           <div className="portrait-tag"><Code2 size={18} /><span>Learning. Building. Growing.</span></div>
           <div className="portrait-caption"><GraduationCap size={25} /><div><strong>AI student & aspiring developer</strong><small>Aditya Degree College, Bhimavaram</small></div></div>
         </div></div>
