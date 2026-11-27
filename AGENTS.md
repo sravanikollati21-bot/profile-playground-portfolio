@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the portfolio as a single scrolling index route with section anchors because the brief explicitly requires scrolling navigation.
+- Store editable personal details, document URLs, and project URLs in the browser-safe portfolio module; unavailable originals remain null to prevent fabricated downloads and links.
+- Contact uses a validated mailto handoff, not a success claim; actual delivery requires the visitor to send in their email app.
+- Keep the TanStack Start runtime and deployment configuration; do not replace the platform framework for another hosting provider.

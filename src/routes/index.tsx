@@ -1,23 +1,141 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router';
+import { useEffect, useState, type FormEvent } from 'react';
+import { ArrowUp, ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, Menu, X, MapPin, GraduationCap, Code2, BrainCircuit, BriefcaseBusiness, Database, FileText, FileSpreadsheet, Presentation, Check, Award, Trophy, Bug, Sparkles, BookOpen, Pencil, Music, Phone, Send, Heart, type LucideIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { certificates, createContactEmail, documents, profile } from '@/lib/portfolio';
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [
+    { title: 'Kollati Sravani | AI Student & Aspiring Software Developer' },
+    { name: 'description', content: 'Explore Kollati Sravani’s education, Python projects, technical skills and certifications. B.Sc Artificial Intelligence student at Aditya Degree College, Bhimavaram.' },
+    { property: 'og:title', content: 'Kollati Sravani | Personal Portfolio' },
+    { property: 'og:description', content: 'An aspiring software developer exploring artificial intelligence, programming and creative problem-solving.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
+  component: Portfolio,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+const navigation = ['Home', 'About', 'Education', 'Skills', 'Projects', 'Certifications', 'Achievements', 'Contact'];
+function Socials() {
+  return <div className="socials">
+    <a className="social-link" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin /></a>
+    <a className="social-link" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github /></a>
+    <a className="social-link" href={`mailto:${profile.email}`} aria-label="Email Sravani" title="Email"><Mail /></a>
+  </div>;
+}
+function SectionHeading({ label, title, description, center = false }: { label: string; title: string; description?: string; center?: boolean }) {
+  return <div className={`section-heading${center ? ' center' : ''}`}><span className="eyebrow">{label}</span><h2>{title}</h2>{description && <p>{description}</p>}</div>;
+}
+function IconTile({ icon: Icon, sky = false }: { icon: LucideIcon; sky?: boolean }) {
+  return <div className={`icon-tile${sky ? ' sky' : ''}`}><Icon size={19} strokeWidth={1.6} /></div>;
+}
+function ResumeButton() {
+  return documents.resume ? <Button asChild variant="outline"><a href={documents.resume} download="Kollati-Sravani-Resume.pdf"><Download />Download Resume</a></Button> : <Button variant="outline" disabled title="Original resume not yet uploaded"><Download />Download Resume</Button>;
+}
+function Portfolio() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState('Home');
+  const [showTop, setShowTop] = useState(false);
+  const [emailStatus, setEmailStatus] = useState('');
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        const label = navigation.find(n => n.toLowerCase() === entry.target.id);
+        if (label) setActive(label);
+      }
+    }, { rootMargin: '-15% 0px -65% 0px' });
+    navigation.forEach(n => { const element = document.getElementById(n.toLowerCase()); if (element) observer.observe(element); });
+    const onScroll = () => setShowTop(window.scrollY > 550);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { observer.disconnect(); window.removeEventListener('scroll', onScroll); };
+  }, []);
+  function submitContact(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    try {
+      const url = createContactEmail({name: String(form.get('name') ?? ''), email: String(form.get('email') ?? ''), subject: String(form.get('subject') ?? ''), message: String(form.get('message') ?? '')});
+      window.location.href = url;
+      setEmailStatus('Your email app has been requested. Send the message there to complete your submission.');
+    } catch (error) { setEmailStatus(error instanceof Error ? error.message : 'Please check your message.'); }
+  }
+  return <>
+    <header className="site-header"><div className="container header-inner">
+      <a className="logo" href="#home" aria-label="Sravani home"><span className="logo-mark">KS</span><span>SRAVANI<span className="logo-dot">.</span></span></a>
+      <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(n => <a key={n} href={`#${n.toLowerCase()}`} className={`nav-link${active === n ? ' active' : ''}`}>{n}</a>)}</nav>
+      <Button className="mobile-toggle" variant="ghost" size="icon" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
+    </div>{menuOpen && <nav className="container mobile-nav" aria-label="Mobile navigation">{navigation.map(n => <a key={n} href={`#${n.toLowerCase()}`} className="nav-link" onClick={() => setMenuOpen(false)}>{n}</a>)}</nav>}</header>
+    <main>
+      <section id="home" className="hero"><div className="container">
+        <div className="hero-meta"><div className="meta-label"><GraduationCap size={14} /><span>B.Sc Artificial Intelligence</span><span className="desktop-meta meta-divider">/</span><span className="desktop-meta">Bhimavaram, India</span></div><Socials /></div>
+        <div className="hero-main reveal"><div>
+          <span className="eyebrow"><span className="status-dot" /> A curious mind. A creative approach.</span>
+          <h1>Hello, I'm<br />Kollati <span>Sravani.</span></h1>
+          <p className="hero-role">B.Sc Artificial Intelligence Student<br /> <span className="text-primary">Aspiring Software Developer</span></p>
+          <p className="hero-copy">Hello! I'm Sravani, a passionate Artificial Intelligence student with an interest in software development, programming and emerging technologies. I enjoy solving problems, learning new technologies and building creative projects. I am continuously improving my technical and communication skills to become a successful software developer.</p>
+          <div className="hero-actions"><Button asChild><a href="#projects">View My Projects<ArrowUpRight /></a></Button><ResumeButton /></div>
+          <a className="contact-text" href="#contact">Contact Me <ArrowRight size={13} /></a>
+        </div><div className="portrait-area">
+          <div className="portrait-frame">{documents.photo ? <img className="h-full w-full rounded-[inherit] object-cover" src={documents.photo} alt="Kollati Sravani" /> : <><span className="portrait-monogram">KS</span><span className="photo-note">Original photograph awaiting upload</span></>}</div>
+          <div className="portrait-tag"><Code2 size={18} /><span>Learning. Building. Growing.</span></div>
+          <div className="portrait-caption"><GraduationCap size={25} /><div><strong>AI student & aspiring developer</strong><small>Aditya Degree College, Bhimavaram</small></div></div>
+        </div></div>
+        <div className="hero-bottom"><span className="availability"><span className="status-dot" />Open to internships & learning opportunities</span><a className="scroll-link" href="#about">A little more about me<ArrowDown size={13} /></a></div>
+      </div></section>
+      <section id="about" className="section"><div className="container about-grid"><div className="about-copy">
+        <SectionHeading label="The person behind the code" title="A Little About Me" />
+        <p>I'm Kollati Sravani, currently pursuing B.Sc Artificial Intelligence at Aditya Degree College, Bhimavaram, affiliated with Adikavi Nannaya University.</p>
+        <p>I have knowledge of Python, Java, C programming and MongoDB. I am interested in software development, Artificial Intelligence, databases and problem-solving.</p>
+        <p>I enjoy participating in technical activities, developing projects and learning new technologies. My career goal is to become a skilled software developer and contribute to innovative technology solutions.</p>
+        <ResumeButton />{!documents.resume && <div className="file-pending">Original resume awaiting upload</div>}
+      </div><div className="info-grid">{([
+        [GraduationCap, 'Education', 'B.Sc Artificial Intelligence'], [BrainCircuit, 'College', 'Aditya Degree College'], [MapPin, 'Location', 'Bhimavaram'], [BriefcaseBusiness, 'Career Goal', 'Software Developer'],
+      ] as const).map(([Icon,label,value], i) => <div className="info-card" key={label}><IconTile icon={Icon} sky={i % 2 === 1} /><small>{label}</small><h3>{value}</h3></div>)}</div></div></section>
+      <section id="education" className="section section-tinted"><div className="container">
+        <SectionHeading label="My academic journey" title="My Education" description="A foundation in learning. A future in technology." center />
+        <div className="education-grid">{[
+          {title:'B.Sc Artificial Intelligence', college:'Aditya Degree College, Bhimavaram', board:'Adikavi Nannaya University', score:'8.5', metric:'CGPA', status:'Currently pursuing'},
+          {title:'Intermediate (MPC)', college:'Baskara Junior College, Narsapur', board:'Board of Intermediate Education', score:'87%', metric:'Percentage', status:'Higher secondary education'},
+          {title:'SSC', college:'Mission High School, Narsapur', board:'Board of Secondary Education', score:'75', metric:'CGPA', status:'Secondary education'},
+        ].map(item => <article className="education-card" key={item.title}><span className="eyebrow"><GraduationCap size={14} />{item.status}</span><h3>{item.title}</h3><p>{item.college}</p><p>{item.board}</p><div className="education-score"><span>{item.metric}</span><strong>{item.score}</strong></div></article>)}</div>
+      </div></section>
+      <section id="skills" className="section"><div className="container">
+        <SectionHeading label="What I bring to the table" title="My Technical Skills" description="Developing practical skills, one challenge at a time." center />
+        <div className="skill-groups"><div className="skill-group"><h3>Programming Languages</h3>{[['Py','Python'],['J','Java'],['C','C']].map(([symbol,name]) => <div className="skill-row" key={name}><span className="skill-symbol">{symbol}</span>{name}</div>)}</div>
+          <div className="skill-group"><h3>Database & Technology</h3><div className="skill-row"><span className="skill-symbol"><Database size={17} /></span>MongoDB</div><div className="info-card mt-4"><IconTile icon={BrainCircuit} sky /><h3>Exploring Artificial Intelligence</h3><p className="mt-2 text-xs text-muted-foreground">Curious about emerging technologies and intelligent solutions.</p></div></div>
+          <div className="skill-group"><h3>Tools</h3>{([[FileText,'Microsoft Word'],[FileSpreadsheet,'Microsoft Excel'],[Presentation,'Microsoft PowerPoint']] as const).map(([Icon,name]) => <div className="skill-row" key={name}><span className="skill-symbol"><Icon size={17} /></span>{name}</div>)}</div>
+        </div><div className="soft-skills">{['Problem Solving','Communication','Teamwork','Time Management','Adaptability'].map(s => <span key={s}><Check size={13} />{s}</span>)}</div>
+      </div></section>
+      <section id="projects" className="section section-tinted"><div className="container">
+        <SectionHeading label="From ideas to implementation" title="My Projects" description="Small projects. Real learning. A growing passion for building." center />
+        <div className="project-grid"><article className="project-card"><div className="project-art" role="img" aria-label="Tic Tac Toe game thumbnail"><div className="game-board">{['×','○','×','','×','○','○','','×'].map((s,i) => <span key={i}>{s}</span>)}</div><span className="project-art-label">PYTHON / LOGIC / PLAY</span></div><div className="project-body"><span className="project-number">01 / PYTHON PROJECT</span><h3>Tic Tac Toe Game</h3><p>Developed a simple interactive Tic Tac Toe game using Python. This project demonstrates programming fundamentals, logical thinking and problem-solving skills.</p><div className="badges"><span className="badge">Python</span></div><div className="project-links">{documents.ticTacToe ? <><Button asChild size="sm"><a href={documents.ticTacToe} target="_blank" rel="noreferrer">View Project<ArrowUpRight /></a></Button><Button asChild size="sm" variant="outline"><a href={documents.ticTacToe} target="_blank" rel="noreferrer"><Github />GitHub</a></Button></> : <><Button disabled size="sm">View Project<ArrowUpRight /></Button><Button disabled size="sm" variant="outline"><Github />GitHub</Button></>}</div>{!documents.ticTacToe && <div className="file-pending">Repository link coming soon</div>}</div></article>
+          <article className="project-card"><div className="project-art sky" role="img" aria-label="Preview of Sravani's personal portfolio"><div className="portfolio-mini"><div className="mini-nav"><b>KS / SRAVANI.</b><span>About · Projects · Contact</span></div><div className="mini-main"><div><h4>Hello, I'm<br /><span>Sravani.</span></h4><p>AI STUDENT & ASPIRING DEVELOPER</p><div className="mini-button" /></div><div className="mini-photo">KS</div></div></div><span className="project-art-label">DESIGN / DEVELOPMENT / IDENTITY</span></div><div className="project-body"><span className="project-number">02 / WEB PROJECT</span><h3>Personal Portfolio Website</h3><p>A personal portfolio website to showcase my education, technical skills, projects, achievements and certifications.</p><div className="badges">{['React','TypeScript','CSS','Tailwind CSS'].map(t => <span key={t} className="badge">{t}</span>)}</div><div className="project-links"><Button asChild size="sm"><a href="#home">View Portfolio<ArrowUpRight /></a></Button></div><div className="file-pending">You're viewing it right now.</div></div></article>
+        </div>
+      </div></section>
+      <section id="certifications" className="section"><div className="container">
+        <SectionHeading label="Always a learner" title="My Certifications" description="Continuing to grow through courses and professional learning." center />
+        <div className="cert-grid">{certificates.map(c => <article className="certificate-card" key={c.name}><div className="certificate-preview">{c.url ? <a href={c.url} target="_blank" rel="noreferrer"><FileText size={36} />Original certificate</a> : <><Award size={31} /><span>Original file awaiting upload</span></>}</div><div className="certificate-body"><h3>{c.name}</h3><p>{c.issuer}</p><time>{c.date || 'Completion date not provided'}</time>{c.url ? <Button asChild variant="outline" size="sm"><a href={c.url} target="_blank" rel="noreferrer">View Certificate<ArrowUpRight /></a></Button> : <Button variant="outline" size="sm" disabled><FileText />View Certificate</Button>}</div></article>)}</div>
+      </div></section>
+      <section id="achievements" className="section section-tinted"><div className="container">
+        <SectionHeading label="Beyond the classroom" title="Achievements" description="Every experience is an opportunity to learn and grow." center />
+        <div className="achievement-grid">{([
+          [Trophy,'Hackathon Participation','Participated in a Hackathon conducted by Aditya Degree College and received a Participation Certificate.'],
+          [Bug,'Debugging Competition','Participated in a Debugging Competition organized by the college.'],
+          [Sparkles,'Continuous Development','Actively involved in technical and skill-development activities.'],
+        ] as const).map(([Icon,title,text],i) => <article className="achievement-card" key={title}><IconTile icon={Icon} sky={i===1} /><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <div className="personal-grid"><div><h3>My Strengths</h3><div className="strengths">{['Self-Motivated','Quick Learner','Strong Communication','Teamwork','Responsible','Adaptable'].map(s => <span key={s}><Check size={14} />{s}</span>)}</div></div><div><h3>My Interests</h3><div className="interests">{([[BookOpen,'Reading Books'],[Pencil,'Drawing'],[Music,'Listening to Music']] as const).map(([Icon,name]) => <span key={name}><Icon size={17} />{name}</span>)}</div></div></div>
+      </div></section>
+      <section id="contact" className="section section-tinted"><div className="container contact-grid"><div>
+        <SectionHeading label="A conversation can be a beginning" title="Let's Connect" />
+        <p className="contact-intro">I'm always interested in learning new technologies, connecting with professionals and exploring opportunities in software development.</p>
+        <div className="contact-detail"><IconTile icon={Mail} /><div><small>Email</small><a href={`mailto:${profile.email}`}>{profile.email}</a></div></div>
+        <div className="contact-detail"><IconTile icon={Phone} sky /><div><small>Phone</small><a href="tel:+919848624402">{profile.phone}</a></div></div>
+        <div className="contact-detail"><IconTile icon={MapPin} /><div><small>Location</small><span className="text-xs font-semibold">Bhimavaram, India</span></div></div>
+        <div className="contact-socials"><Button asChild size="sm" variant="outline"><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin />LinkedIn</a></Button><Button asChild size="sm" variant="outline"><a href={profile.github} target="_blank" rel="noreferrer"><Github />GitHub</a></Button><Button asChild size="sm" variant="outline"><a href={`mailto:${profile.email}`}><Mail />Email</a></Button></div>
+      </div><form className="contact-form" onSubmit={submitContact}><div className="form-row"><div className="form-field"><label htmlFor="name">Full Name</label><Input name="name" id="name" required maxLength={100} autoComplete="name" placeholder="Your name" /></div><div className="form-field"><label htmlFor="email">Email Address</label><Input name="email" id="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" /></div></div><div className="form-field"><label htmlFor="subject">Subject</label><Input name="subject" id="subject" required maxLength={200} placeholder="What would you like to discuss?" /></div><div className="form-field"><label htmlFor="message">Message</label><Textarea name="message" id="message" required maxLength={5000} placeholder="Hi Sravani, ..." /></div><Button type="submit" className="w-full h-11">Send Message<Send /></Button><p className="email-note">Opens your email app with your message. Send it there to get in touch.</p>{emailStatus && <p className="email-note" role="status">{emailStatus}</p>}</form></div></section>
+    </main>
+    <footer className="footer"><div className="container"><div className="footer-top"><div><a className="logo" href="#home"><span className="logo-mark">KS</span>Kollati Sravani</a><p>B.Sc Artificial Intelligence Student | Aspiring Software Developer</p></div><Socials /></div><div className="footer-bottom"><span>© 2026 Kollati Sravani. All Rights Reserved.</span><span className="inline-flex items-center gap-1">Made with curiosity & <Heart size={10} className="text-primary" /></span></div></div></footer>
+    {showTop && <Button asChild size="icon" variant="outline" className="back-top"><a href="#home" aria-label="Back to top" title="Back to top"><ArrowUp /></a></Button>}
+  </>;
 }
