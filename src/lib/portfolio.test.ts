@@ -5,12 +5,19 @@ describe('Portfolio authenticity and contact', () => {
     expect(documents.photo).toBe('/__l5e/assets-v1/45915ef3-4485-4244-b31d-3c4913d632b1/sravani.jpg');
     expect(documents.resume).toBeNull();
     expect(documents.ticTacToe).toBeNull();
-    expect(certificates.every(c => c.url === null)).toBe(true);
+    const linked = certificates.filter(c => c.url !== null);
+    expect(linked).toHaveLength(6);
+    expect(linked.every(c => c.url?.startsWith('/__l5e/assets-v1/') && c.url.endsWith('.pdf'))).toBe(true);
+    expect(linked.every(c => c.preview?.startsWith('/__l5e/assets-v1/') && c.preview.endsWith('.jpg'))).toBe(true);
+    expect(certificates.find(c => c.name === 'Aggregate Data in SQL using MySQL Workbench')?.url).toBeNull();
   });
   it('preserves supplied certificate dates', () => {
     expect(certificates.find(c => c.name === 'Business Email')?.date).toBe('20 June 2025');
     expect(certificates.find(c => c.name === 'Effective Business Presentations')?.date).toBe('26 June 2025');
     expect(certificates.find(c => c.name === 'Python Essentials 1')?.date).toBe('08 June 2025');
+    expect(certificates.find(c => c.name === 'AWS Foundations: Machine Learning Basics')?.date).toBe('13 November 2026');
+    expect(certificates.find(c => c.name === 'Data Science & Analytics')?.date).toBe('21 June 2025');
+    expect(certificates.find(c => c.name === 'Selling Online')?.date).toBe('21 June 2025');
   });
   it('addresses the message to Sravani with the supplied real contact', () => {
     expect(profile.email).toBe('sravanikollati21@gmail.com');

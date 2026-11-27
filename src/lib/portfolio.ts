@@ -1,4 +1,16 @@
 import photoAsset from '@/assets/sravani.jpg.asset.json';
+import businessEmailPdf from '@/assets/certificates/business-email.pdf.asset.json';
+import businessEmailPreview from '@/assets/certificates/business-email-preview.jpg.asset.json';
+import effectivePresentationsPdf from '@/assets/certificates/effective-presentations.pdf.asset.json';
+import effectivePresentationsPreview from '@/assets/certificates/effective-presentations-preview.jpg.asset.json';
+import awsMlBasicsPdf from '@/assets/certificates/aws-ml-basics.pdf.asset.json';
+import awsMlBasicsPreview from '@/assets/certificates/aws-ml-basics-preview.jpg.asset.json';
+import pythonEssentialsPdf from '@/assets/certificates/python-essentials-1.pdf.asset.json';
+import pythonEssentialsPreview from '@/assets/certificates/python-essentials-1-preview.jpg.asset.json';
+import dataSciencePdf from '@/assets/certificates/data-science-analytics.pdf.asset.json';
+import dataSciencePreview from '@/assets/certificates/data-science-analytics-preview.jpg.asset.json';
+import sellingOnlinePdf from '@/assets/certificates/selling-online.pdf.asset.json';
+import sellingOnlinePreview from '@/assets/certificates/selling-online-preview.jpg.asset.json';
 export const profile = {
   name: 'Kollati Sravani',
   email: 'sravanikollati21@gmail.com',
@@ -10,13 +22,14 @@ export const profile = {
 export const documents: { photo: string | null; resume: string | null; ticTacToe: string | null } = {
   photo: photoAsset.url, resume: null, ticTacToe: null,
 };
-export const certificates: { name: string; issuer: string; date: string; url: string | null }[] = [
-  { name: 'Business Email', issuer: 'HP LIFE', date: '20 June 2025', url: null },
-  { name: 'Effective Business Presentations', issuer: 'HP LIFE', date: '26 June 2025', url: null },
-  { name: 'AWS Foundations: Machine Learning Basics', issuer: 'Issuer not provided', date: '', url: null },
-  { name: 'Python Essentials 1', issuer: 'Cisco Networking Academy / Aditya University', date: '08 June 2025', url: null },
-  { name: 'Aggregate Data in SQL using MySQL Workbench', issuer: 'Coursera', date: '', url: null },
-  { name: 'Data Science and Analytics', issuer: 'HP', date: '', url: null },
+export const certificates: { name: string; issuer: string; date: string; url: string | null; preview: string | null }[] = [
+  { name: 'Business Email', issuer: 'HP LIFE', date: '20 June 2025', url: businessEmailPdf.url, preview: businessEmailPreview.url },
+  { name: 'Effective Business Presentations', issuer: 'HP LIFE', date: '26 June 2025', url: effectivePresentationsPdf.url, preview: effectivePresentationsPreview.url },
+  { name: 'AWS Foundations: Machine Learning Basics', issuer: 'AWS / Simplilearn SkillUp', date: '13 November 2026', url: awsMlBasicsPdf.url, preview: awsMlBasicsPreview.url },
+  { name: 'Python Essentials 1', issuer: 'Cisco Networking Academy / Aditya University', date: '08 June 2025', url: pythonEssentialsPdf.url, preview: pythonEssentialsPreview.url },
+  { name: 'Data Science & Analytics', issuer: 'HP LIFE', date: '21 June 2025', url: dataSciencePdf.url, preview: dataSciencePreview.url },
+  { name: 'Selling Online', issuer: 'HP LIFE', date: '21 June 2025', url: sellingOnlinePdf.url, preview: sellingOnlinePreview.url },
+  { name: 'Aggregate Data in SQL using MySQL Workbench', issuer: 'Coursera', date: '', url: null, preview: null },
 ];
 export function createContactEmail(input: { name: string; email: string; subject: string; message: string }) {
   const name = input.name.trim();
