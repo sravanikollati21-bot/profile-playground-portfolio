@@ -8,3 +8,6 @@
 - [x] Allow clicking the portrait to select a temporary replacement photo on the visitor's device.
 - [x] Fix View Resume blocked screen with in-page document viewer and direct PDF download.
 - [x] Add Tic Tac Toe AI Game project card with Python, Tkinter, Minimax Algorithm badges and GitHub link.
+- [ ] Replace desktop top navigation with a fixed, active-section left sidebar; retain mobile menu.
+- [ ] Add four matching About card illustrations and temporary college/location photo pickers.
+- [ ] Verify sidebar navigation, image replacement, responsiveness, and existing tests.
