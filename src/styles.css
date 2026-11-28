@@ -141,6 +141,7 @@
 .soft-skills svg { color: var(--primary); }
 .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .project-card,.certificate-card,.achievement-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card); transition: transform .25s,box-shadow .25s; }
+.project-card { display: flex; flex-direction: column; }
 .project-card:hover,.certificate-card:hover,.achievement-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
 .project-art { height: 220px; display: grid; place-items: center; background: var(--secondary); position: relative; border-bottom: 1px solid var(--border); }
 .project-art.sky { background: var(--sky-surface); }
@@ -156,18 +157,24 @@
 .mini-main p { font-size: 6px; color: var(--muted-foreground); }
 .mini-button { width: 60px; height: 12px; background: var(--primary); border-radius: 2px; }
 .mini-photo { background: var(--secondary); aspect-ratio: 1; display: grid; place-items: center; color: var(--primary); font-size: 22px; border-radius: 15px 15px 4px 4px; }
-.project-body { padding: 25px; }
+.project-body { padding: 25px; display: flex; flex-direction: column; flex: 1; }
 .project-number { color: var(--muted-foreground); font-size: 10px; }
 .project-body h3 { font-size: 20px; margin: 7px 0 11px; }
 .project-body p { font-size: 12px; color: var(--muted-foreground); min-height: 65px; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 16px 22px; }
 .badge { font-size: 10px; background: var(--secondary); color: var(--primary); border-radius: 4px; padding: 3px 9px; }
-.project-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.project-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
 .file-pending { font-size: 10px; color: var(--muted-foreground); margin-top: 11px; }
 .cert-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
 .certificate-preview { height: 168px; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--muted); border-bottom: 1px solid var(--border); color: var(--muted-foreground); font-size: 10px; overflow: hidden; }
 .certificate-preview.has-preview { padding: 8px; background: var(--secondary); }
-.certificate-preview-link { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.certificate-preview-link { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; background: transparent; padding: 0; cursor: pointer; }
+.doc-viewer { max-width: min(820px, calc(100vw - 28px)); max-height: 90vh; display: flex; flex-direction: column; gap: 12px; padding: 20px; overflow: hidden; }
+.doc-viewer-header { padding-right: 28px; text-align: left; }
+.doc-viewer-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.doc-viewer-bar .file-pending { margin-top: 0; }
+.doc-viewer-frame { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--muted); padding: 12px; }
+.doc-viewer-frame img { display: block; width: 100%; height: auto; border-radius: 4px; background: var(--background); box-shadow: var(--shadow-soft); }
 .certificate-preview-link img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; transition: transform .25s; }
 .certificate-card:hover .certificate-preview-link img { transform: scale(1.03); }
 .certificate-preview svg { color: var(--primary); opacity: .6; }

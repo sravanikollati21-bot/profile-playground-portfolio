@@ -6,4 +6,5 @@
 - [x] Remove the SQL certificate as requested.
 - [x] Add uploaded PDF resume with open and download actions.
 - [x] Allow clicking the portrait to select a temporary replacement photo on the visitor's device.
-- [ ] Connect Tic Tac Toe project link (waiting for GitHub URL).
+- [x] Fix View Resume blocked screen with in-page document viewer and direct PDF download.
+- [x] Add Tic Tac Toe AI Game project card with Python, Tkinter, Minimax Algorithm badges and GitHub link.

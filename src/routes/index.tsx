@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { ArrowUp, ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, Menu, X, MapPin, GraduationCap, Code2, BrainCircuit, BriefcaseBusiness, Database, FileText, FileSpreadsheet, Presentation, Check, Award, Trophy, Bug, Sparkles, BookOpen, Pencil, Music, Phone, Send, Heart, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { certificates, createContactEmail, documents, profile } from '@/lib/portfolio';
@@ -18,6 +19,19 @@ export const Route = createFileRoute('/')({
   component: Portfolio,
 });
 const navigation = ['Home', 'About', 'Education', 'Skills', 'Projects', 'Certifications', 'Achievements', 'Contact'];
+type PreviewDoc = { title: string; subtitle: string; preview: string | null; pdfUrl: string; filename: string };
+async function downloadPdfFile(url: string, filename: string) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('PDF download unavailable. Please try again.');
+  const blobUrl = URL.createObjectURL(await response.blob());
+  const link = document.createElement('a');
+  link.href = blobUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+}
 function Socials() {
   return <div className="socials">
     <a className="social-link" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin /></a>
@@ -31,30 +45,20 @@ function SectionHeading({ label, title, description, center = false }: { label: 
 function IconTile({ icon: Icon, sky = false }: { icon: LucideIcon; sky?: boolean }) {
   return <div className={`icon-tile${sky ? ' sky' : ''}`}><Icon size={19} strokeWidth={1.6} /></div>;
 }
-function ResumeButton() {
+function ResumeButton({ onView }: { onView: () => void }) {
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState('');
   async function downloadResume() {
     const url = documents.resume;
     if (!url || downloading) return;
-    window.open(url, '_blank', 'noopener,noreferrer');
     setDownloading(true);
     setError('');
     try {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error('Resume download unavailable. Please try again.');
-      const blobUrl = URL.createObjectURL(await response.blob());
-      const link = document.createElement('a');
-      link.href = blobUrl;
-      link.download = 'Kollati-Sravani-Resume.pdf';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-    } catch { setError('Could not download the resume. You can save it from the opened PDF.'); }
+      await downloadPdfFile(url, 'Kollati-Sravani-Resume.pdf');
+    } catch { setError('Could not download the resume. Please try again.'); }
     finally { setDownloading(false); }
   }
-  return documents.resume ? <div className="resume-actions"><Button asChild variant="outline"><a href={documents.resume} target="_blank" rel="noreferrer"><FileText />View Resume</a></Button><Button variant="outline" disabled={downloading} onClick={downloadResume}><Download />{downloading ? 'Downloading…' : 'Download Resume'}</Button>{error && <p role="status" className="file-pending">{error}</p>}</div> : <Button variant="outline" disabled title="Original resume not yet uploaded"><Download />Download Resume</Button>;
+  return documents.resume ? <div className="resume-actions"><Button type="button" variant="outline" onClick={onView}><FileText />View Resume</Button><Button type="button" variant="outline" disabled={downloading} onClick={downloadResume}><Download />{downloading ? 'Downloading…' : 'Download Resume'}</Button>{error && <p role="status" className="file-pending">{error}</p>}</div> : <Button variant="outline" disabled title="Original resume not yet uploaded"><Download />Download Resume</Button>;
 }
 function PortraitPicker() {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -80,6 +84,22 @@ function Portfolio() {
   const [active, setActive] = useState('Home');
   const [showTop, setShowTop] = useState(false);
   const [emailStatus, setEmailStatus] = useState('');
+  const [previewDoc, setPreviewDoc] = useState<PreviewDoc | null>(null);
+  const [docDownloading, setDocDownloading] = useState(false);
+  const [docError, setDocError] = useState('');
+  function openResumePreview() {
+    if (!documents.resume) return;
+    setDocError('');
+    setPreviewDoc({ title: 'Kollati Sravani — Resume', subtitle: 'B.Sc Artificial Intelligence Student | Aspiring Software Developer', preview: documents.resumePreview, pdfUrl: documents.resume, filename: 'Kollati-Sravani-Resume.pdf' });
+  }
+  async function downloadPreviewDoc() {
+    if (!previewDoc || docDownloading) return;
+    setDocDownloading(true);
+    setDocError('');
+    try { await downloadPdfFile(previewDoc.pdfUrl, previewDoc.filename); }
+    catch { setDocError('Could not download the PDF. Please try again.'); }
+    finally { setDocDownloading(false); }
+  }
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) {
@@ -115,7 +135,7 @@ function Portfolio() {
           <h1>Hello, I'm<br />Kollati <span>Sravani.</span></h1>
           <p className="hero-role">B.Sc Artificial Intelligence Student<br /> <span className="text-primary">Aspiring Software Developer</span></p>
           <p className="hero-copy">Hello! I'm Sravani, a passionate Artificial Intelligence student with an interest in software development, programming and emerging technologies. I enjoy solving problems, learning new technologies and building creative projects. I am continuously improving my technical and communication skills to become a successful software developer.</p>
-          <div className="hero-actions"><Button asChild><a href="#projects">View My Projects<ArrowUpRight /></a></Button><ResumeButton /></div>
+          <div className="hero-actions"><Button asChild><a href="#projects">View My Projects<ArrowUpRight /></a></Button><ResumeButton onView={openResumePreview} /></div>
           <a className="contact-text" href="#contact">Contact Me <ArrowRight size={13} /></a>
         </div><div className="portrait-area">
           <PortraitPicker />
@@ -129,7 +149,7 @@ function Portfolio() {
         <p>I'm Kollati Sravani, currently pursuing B.Sc Artificial Intelligence at Aditya Degree College, Bhimavaram, affiliated with Adikavi Nannaya University.</p>
         <p>I have knowledge of Python, Java, C programming and MongoDB. I am interested in software development, Artificial Intelligence, databases and problem-solving.</p>
         <p>I enjoy participating in technical activities, developing projects and learning new technologies. My career goal is to become a skilled software developer and contribute to innovative technology solutions.</p>
-        <ResumeButton />{!documents.resume && <div className="file-pending">Original resume awaiting upload</div>}
+        <ResumeButton onView={openResumePreview} />{!documents.resume && <div className="file-pending">Original resume awaiting upload</div>}
       </div><div className="info-grid">{([
         [GraduationCap, 'Education', 'B.Sc Artificial Intelligence'], [BrainCircuit, 'College', 'Aditya Degree College'], [MapPin, 'Location', 'Bhimavaram'], [BriefcaseBusiness, 'Career Goal', 'Software Developer'],
       ] as const).map(([Icon,label,value], i) => <div className="info-card" key={label}><IconTile icon={Icon} sky={i % 2 === 1} /><small>{label}</small><h3>{value}</h3></div>)}</div></div></section>
@@ -150,13 +170,13 @@ function Portfolio() {
       </div></section>
       <section id="projects" className="section section-tinted"><div className="container">
         <SectionHeading label="From ideas to implementation" title="My Projects" description="Small projects. Real learning. A growing passion for building." center />
-        <div className="project-grid"><article className="project-card"><div className="project-art" role="img" aria-label="Tic Tac Toe game thumbnail"><div className="game-board">{['×','○','×','','×','○','○','','×'].map((s,i) => <span key={i}>{s}</span>)}</div><span className="project-art-label">PYTHON / LOGIC / PLAY</span></div><div className="project-body"><span className="project-number">01 / PYTHON PROJECT</span><h3>Tic Tac Toe Game</h3><p>Developed a simple interactive Tic Tac Toe game using Python. This project demonstrates programming fundamentals, logical thinking and problem-solving skills.</p><div className="badges"><span className="badge">Python</span></div><div className="project-links">{documents.ticTacToe ? <><Button asChild size="sm"><a href={documents.ticTacToe} target="_blank" rel="noreferrer">View Project<ArrowUpRight /></a></Button><Button asChild size="sm" variant="outline"><a href={documents.ticTacToe} target="_blank" rel="noreferrer"><Github />GitHub</a></Button></> : <><Button disabled size="sm">View Project<ArrowUpRight /></Button><Button disabled size="sm" variant="outline"><Github />GitHub</Button></>}</div>{!documents.ticTacToe && <div className="file-pending">Repository link coming soon</div>}</div></article>
+        <div className="project-grid"><article className="project-card"><div className="project-art" role="img" aria-label="Tic Tac Toe AI Game thumbnail"><div className="game-board">{['×','○','×','','×','○','○','','×'].map((s,i) => <span key={i}>{s}</span>)}</div><span className="project-art-label">PYTHON / TKINTER / MINIMAX AI</span></div><div className="project-body"><span className="project-number">01 / PYTHON AI PROJECT</span><h3>Tic Tac Toe AI Game</h3><p>Developed a Python-based Tic Tac Toe game with a Smart AI opponent using the Minimax algorithm. The game includes player and AI profiles, score tracking, automatic next rounds after wins or draws, and a user-friendly graphical interface using Tkinter.</p><div className="badges">{['Python', 'Tkinter', 'Minimax Algorithm'].map(t => <span key={t} className="badge">{t}</span>)}</div><div className="project-links">{documents.ticTacToe ? <Button asChild size="sm"><a href={documents.ticTacToe} target="_blank" rel="noreferrer"><Github />View on GitHub<ArrowUpRight /></a></Button> : <Button disabled size="sm"><Github />View on GitHub</Button>}</div></div></article>
           <article className="project-card"><div className="project-art sky" role="img" aria-label="Preview of Sravani's personal portfolio"><div className="portfolio-mini"><div className="mini-nav"><b>KS / SRAVANI.</b><span>About · Projects · Contact</span></div><div className="mini-main"><div><h4>Hello, I'm<br /><span>Sravani.</span></h4><p>AI STUDENT & ASPIRING DEVELOPER</p><div className="mini-button" /></div><div className="mini-photo">KS</div></div></div><span className="project-art-label">DESIGN / DEVELOPMENT / IDENTITY</span></div><div className="project-body"><span className="project-number">02 / WEB PROJECT</span><h3>Personal Portfolio Website</h3><p>A personal portfolio website to showcase my education, technical skills, projects, achievements and certifications.</p><div className="badges">{['React','TypeScript','CSS','Tailwind CSS'].map(t => <span key={t} className="badge">{t}</span>)}</div><div className="project-links"><Button asChild size="sm"><a href="#home">View Portfolio<ArrowUpRight /></a></Button></div><div className="file-pending">You're viewing it right now.</div></div></article>
         </div>
       </div></section>
       <section id="certifications" className="section"><div className="container">
         <SectionHeading label="Always a learner" title="My Certifications" description="Continuing to grow through courses and professional learning." center />
-        <div className="cert-grid">{certificates.map(c => <article className="certificate-card" key={c.name}><div className={`certificate-preview${c.preview ? ' has-preview' : ''}`}>{c.url ? <a className="certificate-preview-link" href={c.url} target="_blank" rel="noreferrer" aria-label={`Open ${c.name} certificate PDF`}>{c.preview ? <img src={c.preview} alt={`${c.name} certificate`} loading="lazy" /> : <><FileText size={36} /><span>Original certificate</span></>}</a> : <><Award size={31} /><span>Original file awaiting upload</span></>}</div><div className="certificate-body"><h3>{c.name}</h3><p>{c.issuer}</p><time>{c.date || 'Completion date not provided'}</time>{c.url ? <Button asChild variant="outline" size="sm" className="cert-action"><a href={c.url} target="_blank" rel="noreferrer">View Certificate<ArrowUpRight /></a></Button> : <Button variant="outline" size="sm" className="cert-action" disabled><FileText />View Certificate</Button>}</div></article>)}</div>
+        <div className="cert-grid">{certificates.map(c => { const openCert = () => { if (!c.url) return; setDocError(''); setPreviewDoc({ title: c.name, subtitle: `${c.issuer}${c.date ? ` · ${c.date}` : ''}`, preview: c.preview, pdfUrl: c.url, filename: `${c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf` }); }; return <article className="certificate-card" key={c.name}><div className={`certificate-preview${c.preview ? ' has-preview' : ''}`}>{c.url ? <button type="button" className="certificate-preview-link" onClick={openCert} aria-label={`View ${c.name} certificate`}>{c.preview ? <img src={c.preview} alt={`${c.name} certificate`} loading="lazy" /> : <><FileText size={36} /><span>Original certificate</span></>}</button> : <><Award size={31} /><span>Original file awaiting upload</span></>}</div><div className="certificate-body"><h3>{c.name}</h3><p>{c.issuer}</p><time>{c.date || 'Completion date not provided'}</time>{c.url ? <Button type="button" variant="outline" size="sm" className="cert-action" onClick={openCert}>View Certificate<ArrowUpRight /></Button> : <Button variant="outline" size="sm" className="cert-action" disabled><FileText />View Certificate</Button>}</div></article>; })}</div>
       </div></section>
       <section id="achievements" className="section section-tinted"><div className="container">
         <SectionHeading label="Beyond the classroom" title="Achievements" description="Every experience is an opportunity to learn and grow." center />
@@ -177,6 +197,13 @@ function Portfolio() {
       </div><form className="contact-form" onSubmit={submitContact}><div className="form-row"><div className="form-field"><label htmlFor="name">Full Name</label><Input name="name" id="name" required maxLength={100} autoComplete="name" placeholder="Your name" /></div><div className="form-field"><label htmlFor="email">Email Address</label><Input name="email" id="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" /></div></div><div className="form-field"><label htmlFor="subject">Subject</label><Input name="subject" id="subject" required maxLength={200} placeholder="What would you like to discuss?" /></div><div className="form-field"><label htmlFor="message">Message</label><Textarea name="message" id="message" required maxLength={5000} placeholder="Hi Sravani, ..." /></div><Button type="submit" className="w-full h-11">Send Message<Send /></Button><p className="email-note">Opens your email app with your message. Send it there to get in touch.</p>{emailStatus && <p className="email-note" role="status">{emailStatus}</p>}</form></div></section>
     </main>
     <footer className="footer"><div className="container"><div className="footer-top"><div><a className="logo" href="#home"><span className="logo-mark">KS</span>Kollati Sravani</a><p>B.Sc Artificial Intelligence Student | Aspiring Software Developer</p></div><Socials /></div><div className="footer-bottom"><span>© 2026 Kollati Sravani. All Rights Reserved.</span><span className="inline-flex items-center gap-1">Made with curiosity & <Heart size={10} className="text-primary" /></span></div></div></footer>
+    <Dialog open={previewDoc !== null} onOpenChange={open => { if (!open) { setPreviewDoc(null); setDocError(''); } }}><DialogContent className="doc-viewer">
+      {previewDoc && <>
+        <DialogHeader className="doc-viewer-header"><DialogTitle>{previewDoc.title}</DialogTitle><DialogDescription>{previewDoc.subtitle}</DialogDescription></DialogHeader>
+        <div className="doc-viewer-bar"><Button type="button" size="sm" disabled={docDownloading} onClick={downloadPreviewDoc}><Download />{docDownloading ? 'Downloading…' : 'Download PDF'}</Button>{docError && <span role="status" className="file-pending">{docError}</span>}</div>
+        <div className="doc-viewer-frame">{previewDoc.preview ? <img src={previewDoc.preview} alt={previewDoc.title} /> : <p className="file-pending">Preview unavailable. Use Download PDF above to open the document.</p>}</div>
+      </>}
+    </DialogContent></Dialog>
     {showTop && <Button asChild size="icon" variant="outline" className="back-top"><a href="#home" aria-label="Back to top" title="Back to top"><ArrowUp /></a></Button>}
   </>;
 }

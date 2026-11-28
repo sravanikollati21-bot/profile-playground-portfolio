@@ -3,14 +3,15 @@ import { certificates, createContactEmail, documents, profile } from './portfoli
 describe('Portfolio authenticity and contact', () => {
   it('shows the uploaded original photograph and does not invent the missing files or project repository', () => {
     expect(documents.photo).toBe('/__l5e/assets-v1/45915ef3-4485-4244-b31d-3c4913d632b1/sravani.jpg');
-    expect(documents.ticTacToe).toBeNull();
+    expect(documents.ticTacToe).toBe('https://github.com/sravanikollati21-bot/tic-tac-toe-ai-game');
     const linked = certificates.filter(c => c.url !== null);
     expect(linked).toHaveLength(6);
     expect(linked.every(c => c.url?.startsWith('/__l5e/assets-v1/') && c.url.endsWith('.pdf'))).toBe(true);
     expect(linked.every(c => c.preview?.startsWith('/__l5e/assets-v1/') && c.preview.endsWith('.jpg'))).toBe(true);
   });
-  it('links the uploaded original resume PDF', () => {
+  it('links the uploaded original resume PDF and its rendered preview', () => {
     expect(documents.resume).toBe('/__l5e/assets-v1/856ea8d4-7529-4499-bb18-6081110edf45/sravani-resume.pdf');
+    expect(documents.resumePreview).toBe('/__l5e/assets-v1/53c99741-876d-4f31-aac4-869134dc78d9/sravani-resume-preview.jpg');
   });
   it('removes the Aggregate Data in SQL certificate', () => {
     expect(certificates.some(c => c.name === 'Aggregate Data in SQL using MySQL Workbench')).toBe(false);

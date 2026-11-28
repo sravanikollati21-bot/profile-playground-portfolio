@@ -1,5 +1,6 @@
 import photoAsset from '@/assets/sravani.jpg.asset.json';
 import resumeAsset from '@/assets/sravani-resume.pdf.asset.json';
+import resumePreviewAsset from '@/assets/sravani-resume-preview.jpg.asset.json';
 import businessEmailPdf from '@/assets/certificates/business-email.pdf.asset.json';
 import businessEmailPreview from '@/assets/certificates/business-email-preview.jpg.asset.json';
 import effectivePresentationsPdf from '@/assets/certificates/effective-presentations.pdf.asset.json';
@@ -20,8 +21,11 @@ export const profile = {
   github: 'https://github.com/sravanikollati21-bot',
 };
 // Add original document URLs and the project repository when supplied.
-export const documents: { photo: string | null; resume: string | null; ticTacToe: string | null } = {
-  photo: photoAsset.url, resume: resumeAsset.url, ticTacToe: null,
+export const documents: { photo: string | null; resume: string | null; resumePreview: string | null; ticTacToe: string | null } = {
+  photo: photoAsset.url,
+  resume: resumeAsset.url,
+  resumePreview: resumePreviewAsset.url,
+  ticTacToe: 'https://github.com/sravanikollati21-bot/tic-tac-toe-ai-game',
 };
 export const certificates: { name: string; issuer: string; date: string; url: string | null; preview: string | null }[] = [
   { name: 'Business Email', issuer: 'HP LIFE', date: '20 June 2025', url: businessEmailPdf.url, preview: businessEmailPreview.url },

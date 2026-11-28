@@ -35,4 +35,4 @@ use the editor.
 - Contact uses a validated mailto handoff, not a success claim; actual delivery requires the visitor to send in their email app.
 - Keep the TanStack Start runtime and deployment configuration; do not replace the platform framework for another hosting provider.
 - Portrait selection uses session-only object URLs, not shared profile writes, so public visitors cannot permanently change the owner's photo.
-- Resume download opens the original PDF and saves a fetched blob, so downloading works even when asset hosting does not force attachment delivery.
+- Document previews open in an in-page dialog and downloads fetch the original PDF blob directly because asset CDN CSP blocks Chrome's inline PDF viewer.
