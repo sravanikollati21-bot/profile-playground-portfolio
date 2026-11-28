@@ -1,4 +1,5 @@
 import photoAsset from '@/assets/sravani.jpg.asset.json';
+import resumeAsset from '@/assets/sravani-resume.pdf.asset.json';
 import businessEmailPdf from '@/assets/certificates/business-email.pdf.asset.json';
 import businessEmailPreview from '@/assets/certificates/business-email-preview.jpg.asset.json';
 import effectivePresentationsPdf from '@/assets/certificates/effective-presentations.pdf.asset.json';
@@ -20,7 +21,7 @@ export const profile = {
 };
 // Add original document URLs and the project repository when supplied.
 export const documents: { photo: string | null; resume: string | null; ticTacToe: string | null } = {
-  photo: photoAsset.url, resume: null, ticTacToe: null,
+  photo: photoAsset.url, resume: resumeAsset.url, ticTacToe: null,
 };
 export const certificates: { name: string; issuer: string; date: string; url: string | null; preview: string | null }[] = [
   { name: 'Business Email', issuer: 'HP LIFE', date: '20 June 2025', url: businessEmailPdf.url, preview: businessEmailPreview.url },
@@ -29,7 +30,6 @@ export const certificates: { name: string; issuer: string; date: string; url: st
   { name: 'Python Essentials 1', issuer: 'Cisco Networking Academy / Aditya University', date: '08 June 2025', url: pythonEssentialsPdf.url, preview: pythonEssentialsPreview.url },
   { name: 'Data Science & Analytics', issuer: 'HP LIFE', date: '21 June 2025', url: dataSciencePdf.url, preview: dataSciencePreview.url },
   { name: 'Selling Online', issuer: 'HP LIFE', date: '21 June 2025', url: sellingOnlinePdf.url, preview: sellingOnlinePreview.url },
-  { name: 'Aggregate Data in SQL using MySQL Workbench', issuer: 'Coursera', date: '', url: null, preview: null },
 ];
 export function createContactEmail(input: { name: string; email: string; subject: string; message: string }) {
   const name = input.name.trim();

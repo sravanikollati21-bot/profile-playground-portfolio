@@ -34,3 +34,5 @@ use the editor.
 - Store editable personal details, document URLs, and project URLs in the browser-safe portfolio module; unavailable originals remain null to prevent fabricated downloads and links.
 - Contact uses a validated mailto handoff, not a success claim; actual delivery requires the visitor to send in their email app.
 - Keep the TanStack Start runtime and deployment configuration; do not replace the platform framework for another hosting provider.
+- Portrait selection uses session-only object URLs, not shared profile writes, so public visitors cannot permanently change the owner's photo.
+- Resume download opens the original PDF and saves a fetched blob, so downloading works even when asset hosting does not force attachment delivery.

@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { ArrowUp, ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, Menu, X, MapPin, GraduationCap, Code2, BrainCircuit, BriefcaseBusiness, Database, FileText, FileSpreadsheet, Presentation, Check, Award, Trophy, Bug, Sparkles, BookOpen, Pencil, Music, Phone, Send, Heart, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,7 +32,48 @@ function IconTile({ icon: Icon, sky = false }: { icon: LucideIcon; sky?: boolean
   return <div className={`icon-tile${sky ? ' sky' : ''}`}><Icon size={19} strokeWidth={1.6} /></div>;
 }
 function ResumeButton() {
-  return documents.resume ? <Button asChild variant="outline"><a href={documents.resume} download="Kollati-Sravani-Resume.pdf"><Download />Download Resume</a></Button> : <Button variant="outline" disabled title="Original resume not yet uploaded"><Download />Download Resume</Button>;
+  const [downloading, setDownloading] = useState(false);
+  const [error, setError] = useState('');
+  async function downloadResume() {
+    const url = documents.resume;
+    if (!url || downloading) return;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setDownloading(true);
+    setError('');
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Resume download unavailable. Please try again.');
+      const blobUrl = URL.createObjectURL(await response.blob());
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = 'Kollati-Sravani-Resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    } catch { setError('Could not download the resume. You can save it from the opened PDF.'); }
+    finally { setDownloading(false); }
+  }
+  return documents.resume ? <div className="resume-actions"><Button asChild variant="outline"><a href={documents.resume} target="_blank" rel="noreferrer"><FileText />View Resume</a></Button><Button variant="outline" disabled={downloading} onClick={downloadResume}><Download />{downloading ? 'Downloading…' : 'Download Resume'}</Button>{error && <p role="status" className="file-pending">{error}</p>}</div> : <Button variant="outline" disabled title="Original resume not yet uploaded"><Download />Download Resume</Button>;
+}
+function PortraitPicker() {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
+  const [error, setError] = useState('');
+  useEffect(() => () => { if (selectedPhoto) URL.revokeObjectURL(selectedPhoto); }, [selectedPhoto]);
+  function selectPhoto(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+      setError('Please choose a JPG, PNG, WebP or GIF photo.');
+      return;
+    }
+    setError('');
+    setSelectedPhoto(URL.createObjectURL(file));
+  }
+  const photo = selectedPhoto ?? documents.photo;
+  return <><input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" aria-label="Choose a new portrait" onChange={selectPhoto} /><Button variant="ghost" className={`portrait-frame portrait-picker${photo ? ' has-photo' : ''}`} aria-label="Change profile photo" title="Change profile photo" onClick={() => inputRef.current?.click()}>{photo ? <img className="h-full w-full rounded-[inherit] object-cover" src={photo} alt="Kollati Sravani" onError={() => { setSelectedPhoto(null); setError('This photo could not be opened. Please choose another photo.'); }} /> : <><span className="portrait-monogram">KS</span><span className="photo-note">Original photograph awaiting upload</span></>}<span className="portrait-edit"><Pencil size={16} /></span></Button>{error && <p role="alert" className="file-pending">{error}</p>}</>;
 }
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -77,7 +118,7 @@ function Portfolio() {
           <div className="hero-actions"><Button asChild><a href="#projects">View My Projects<ArrowUpRight /></a></Button><ResumeButton /></div>
           <a className="contact-text" href="#contact">Contact Me <ArrowRight size={13} /></a>
         </div><div className="portrait-area">
-          <div className={`portrait-frame${documents.photo ? ' has-photo' : ''}`}>{documents.photo ? <img className="h-full w-full rounded-[inherit] object-cover" src={documents.photo} alt="Kollati Sravani" /> : <><span className="portrait-monogram">KS</span><span className="photo-note">Original photograph awaiting upload</span></>}</div>
+          <PortraitPicker />
           <div className="portrait-tag"><Code2 size={18} /><span>Learning. Building. Growing.</span></div>
           <div className="portrait-caption"><GraduationCap size={25} /><div><strong>AI student & aspiring developer</strong><small>Aditya Degree College, Bhimavaram</small></div></div>
         </div></div>

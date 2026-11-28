@@ -3,13 +3,18 @@ import { certificates, createContactEmail, documents, profile } from './portfoli
 describe('Portfolio authenticity and contact', () => {
   it('shows the uploaded original photograph and does not invent the missing files or project repository', () => {
     expect(documents.photo).toBe('/__l5e/assets-v1/45915ef3-4485-4244-b31d-3c4913d632b1/sravani.jpg');
-    expect(documents.resume).toBeNull();
     expect(documents.ticTacToe).toBeNull();
     const linked = certificates.filter(c => c.url !== null);
     expect(linked).toHaveLength(6);
     expect(linked.every(c => c.url?.startsWith('/__l5e/assets-v1/') && c.url.endsWith('.pdf'))).toBe(true);
     expect(linked.every(c => c.preview?.startsWith('/__l5e/assets-v1/') && c.preview.endsWith('.jpg'))).toBe(true);
-    expect(certificates.find(c => c.name === 'Aggregate Data in SQL using MySQL Workbench')?.url).toBeNull();
+  });
+  it('links the uploaded original resume PDF', () => {
+    expect(documents.resume).toBe('/__l5e/assets-v1/856ea8d4-7529-4499-bb18-6081110edf45/sravani-resume.pdf');
+  });
+  it('removes the Aggregate Data in SQL certificate', () => {
+    expect(certificates.some(c => c.name === 'Aggregate Data in SQL using MySQL Workbench')).toBe(false);
+    expect(certificates).toHaveLength(6);
   });
   it('preserves supplied certificate dates', () => {
     expect(certificates.find(c => c.name === 'Business Email')?.date).toBe('20 June 2025');
