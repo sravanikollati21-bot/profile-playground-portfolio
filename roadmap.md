@@ -11,3 +11,6 @@
 - [x] Replace desktop top navigation with a fixed, active-section left sidebar; retain mobile menu.
 - [x] Use the four newly uploaded images for the Aditya Degree College, Bhimavaram, AI, and Software Developer About cards; retain college/location photo pickers.
 - [x] Verify sidebar navigation, image replacement, responsiveness, and existing tests.
+- [ ] Add a responsive sticky navigation bar and animated professional typing roles.
+- [ ] Add authentic project screenshots, one-page resume actions, and an honest learning journey.
+- [ ] Add subtle scroll reveals, improve loading performance, and verify desktop/mobile flows.

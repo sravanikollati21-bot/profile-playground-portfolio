@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { certificates, createContactEmail, documents, profile } from './portfolio';
+import { certificates, createContactEmail, documents, learningJourney, profile, typingRoles } from './portfolio';
 describe('Portfolio authenticity and contact', () => {
   it('shows the uploaded original photograph and does not invent the missing files or project repository', () => {
     expect(documents.photo).toBe('/__l5e/assets-v1/45915ef3-4485-4244-b31d-3c4913d632b1/sravani.jpg');
     expect(documents.ticTacToe).toBe('https://github.com/sravanikollati21-bot/tic-tac-toe-ai-game');
+    expect(documents.ticTacToeScreenshot).toBe('/__l5e/assets-v1/65996eac-6e21-43f3-b812-d646b4742534/tic-tac-toe-ai-game.webp');
     const linked = certificates.filter(c => c.url !== null);
     expect(linked).toHaveLength(6);
     expect(linked.every(c => c.url?.startsWith('/__l5e/assets-v1/') && c.url.endsWith('.pdf'))).toBe(true);
@@ -24,6 +25,12 @@ describe('Portfolio authenticity and contact', () => {
     expect(certificates.find(c => c.name === 'AWS Foundations: Machine Learning Basics')?.date).toBe('13 November 2026');
     expect(certificates.find(c => c.name === 'Data Science & Analytics')?.date).toBe('21 June 2025');
     expect(certificates.find(c => c.name === 'Selling Online')?.date).toBe('21 June 2025');
+  });
+  it('uses only the requested typing roles and verified learning milestones', () => {
+    expect(typingRoles).toEqual(['Software Developer', 'Python Programmer', 'AI Student']);
+    expect(learningJourney).toHaveLength(4);
+    expect(learningJourney[1]?.description).toContain('CGPA of 8.5');
+    expect(learningJourney[3]?.title).toBe('Building and Participating');
   });
   it('addresses the message to Sravani with the supplied real contact', () => {
     expect(profile.email).toBe('sravanikollati21@gmail.com');

@@ -5,6 +5,7 @@ import bhimavaramSceneAsset from '@/assets/about/bhimavaram-landmark.png.asset.j
 import softwareDeveloperAsset from '@/assets/about/software-developer-photo.png.asset.json';
 import resumeAsset from '@/assets/sravani-resume.pdf.asset.json';
 import resumePreviewAsset from '@/assets/sravani-resume-preview.jpg.asset.json';
+import ticTacToeScreenshotAsset from '@/assets/projects/tic-tac-toe-ai-game.webp.asset.json';
 import businessEmailPdf from '@/assets/certificates/business-email.pdf.asset.json';
 import businessEmailPreview from '@/assets/certificates/business-email-preview.jpg.asset.json';
 import effectivePresentationsPdf from '@/assets/certificates/effective-presentations.pdf.asset.json';
@@ -25,12 +26,28 @@ export const profile = {
   github: 'https://github.com/sravanikollati21-bot',
 };
 // Add original document URLs and the project repository when supplied.
-export const documents: { photo: string | null; resume: string | null; resumePreview: string | null; ticTacToe: string | null } = {
+export const documents: {
+  photo: string | null;
+  resume: string | null;
+  resumePreview: string | null;
+  ticTacToe: string | null;
+  ticTacToeScreenshot: string | null;
+  portfolioScreenshot: string | null;
+} = {
   photo: photoAsset.url,
   resume: resumeAsset.url,
   resumePreview: resumePreviewAsset.url,
   ticTacToe: 'https://github.com/sravanikollati21-bot/tic-tac-toe-ai-game',
+  ticTacToeScreenshot: ticTacToeScreenshotAsset.url,
+  portfolioScreenshot: null,
 };
+export const typingRoles = ['Software Developer', 'Python Programmer', 'AI Student'] as const;
+export const learningJourney = [
+  { step: '01', title: 'A Foundation in Science', description: 'Completed SSC at Mission High School and Intermediate (MPC) at Baskara Junior College, building a strong academic foundation.' },
+  { step: '02', title: 'Specialising in Artificial Intelligence', description: 'Currently pursuing B.Sc Artificial Intelligence at Aditya Degree College, Bhimavaram, with a CGPA of 8.5.' },
+  { step: '03', title: 'Learning Through Certified Courses', description: 'Developed knowledge through Python Essentials 1 and certified learning in data science, machine learning and professional communication.' },
+  { step: '04', title: 'Building and Participating', description: 'Built the Tic Tac Toe AI Game and participated in the college hackathon and debugging competition.' },
+] as const;
 export const aboutCards = [
   { label: 'Education', value: 'B.Sc Artificial Intelligence', image: aiEducationAsset.url, alt: 'Artificial Intelligence learning with a robot and laptop', uploadLabel: null },
   { label: 'College', value: 'Aditya Degree College', image: collegeCampusAsset.url, alt: 'Aditya Degree College campus', uploadLabel: 'Change Aditya Degree College photo' },
