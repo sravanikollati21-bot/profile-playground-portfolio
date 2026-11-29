@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { ArrowUp, ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, Menu, X, MapPin, GraduationCap, Code2, BrainCircuit, BriefcaseBusiness, Database, FileText, FileSpreadsheet, Presentation, Check, Award, Trophy, Bug, Sparkles, BookOpen, Pencil, Music, Phone, Send, Heart, type LucideIcon } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, Menu, X, MapPin, GraduationCap, Code2, BrainCircuit, Database, FileText, FileSpreadsheet, Presentation, Check, Award, Trophy, Bug, Sparkles, BookOpen, Pencil, Music, Phone, Send, Heart, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { certificates, createContactEmail, documents, profile } from '@/lib/portfolio';
+import { aboutCards, certificates, createContactEmail, documents, profile } from '@/lib/portfolio';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -79,6 +79,33 @@ function PortraitPicker() {
   const photo = selectedPhoto ?? documents.photo;
   return <><input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" aria-label="Choose a new portrait" onChange={selectPhoto} /><Button variant="ghost" className={`portrait-frame portrait-picker${photo ? ' has-photo' : ''}`} aria-label="Change profile photo" title="Change profile photo" onClick={() => inputRef.current?.click()}>{photo ? <img className="h-full w-full rounded-[inherit] object-cover" src={photo} alt="Kollati Sravani" onError={() => { setSelectedPhoto(null); setError('This photo could not be opened. Please choose another photo.'); }} /> : <><span className="portrait-monogram">KS</span><span className="photo-note">Original photograph awaiting upload</span></>}<span className="portrait-edit"><Pencil size={16} /></span></Button>{error && <p role="alert" className="file-pending">{error}</p>}</>;
 }
+function AboutInfoCard({ card }: { card: (typeof aboutCards)[number] }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
+  const [error, setError] = useState('');
+  useEffect(() => () => { if (selectedPhoto) URL.revokeObjectURL(selectedPhoto); }, [selectedPhoto]);
+  function selectPhoto(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+      setError('Please choose a JPG, PNG, WebP or GIF photo.');
+      return;
+    }
+    setError('');
+    setSelectedPhoto(URL.createObjectURL(file));
+  }
+  const photo = selectedPhoto ?? card.image;
+  const image = <img src={photo} alt={selectedPhoto ? `Selected ${card.value} photo` : card.alt} loading="lazy" onError={() => { setSelectedPhoto(null); setError('This photo could not be opened. Please choose another photo.'); }} />;
+  return <article className="info-card about-info-card">
+    <div className="info-visual">{card.uploadLabel ? <>
+      <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" aria-label={card.uploadLabel} onChange={selectPhoto} />
+      <button type="button" className="info-visual-button" aria-label={card.uploadLabel} title={card.uploadLabel} onClick={() => inputRef.current?.click()}>{image}<span className="info-photo-edit"><Pencil size={12} />{selectedPhoto ? 'Change photo' : 'Add your photo'}</span></button>
+    </> : image}</div>
+    <div className="info-card-content"><small>{card.label}</small><h3>{card.value}</h3></div>
+    {error && <p role="alert" className="file-pending info-card-error">{error}</p>}
+  </article>;
+}
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState('Home');
@@ -121,12 +148,17 @@ function Portfolio() {
       setEmailStatus('Your email app has been requested. Send the message there to complete your submission.');
     } catch (error) { setEmailStatus(error instanceof Error ? error.message : 'Please check your message.'); }
   }
-  return <>
+  return <div className="portfolio-shell">
+    <aside className="desktop-sidebar">
+      <div><a className="logo sidebar-logo" href="#home" aria-label="Sravani home"><span className="logo-mark">KS</span><span>SRAVANI<span className="logo-dot">.</span></span></a><p className="sidebar-intro">B.Sc Artificial Intelligence Student<br />Aspiring Software Developer</p></div>
+      <nav className="sidebar-nav" aria-label="Main navigation">{navigation.map((n, i) => <a key={n} href={`#${n.toLowerCase()}`} className={`nav-link${active === n ? ' active' : ''}`} aria-current={active === n ? 'location' : undefined}><span className="nav-number">0{i + 1}</span><span>{n}</span></a>)}</nav>
+      <div className="sidebar-footer"><Socials /><p>Bhimavaram, India</p></div>
+    </aside>
+    <div className="portfolio-main">
     <header className="site-header"><div className="container header-inner">
       <a className="logo" href="#home" aria-label="Sravani home"><span className="logo-mark">KS</span><span>SRAVANI<span className="logo-dot">.</span></span></a>
-      <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(n => <a key={n} href={`#${n.toLowerCase()}`} className={`nav-link${active === n ? ' active' : ''}`}>{n}</a>)}</nav>
       <Button className="mobile-toggle" variant="ghost" size="icon" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
-    </div>{menuOpen && <nav className="container mobile-nav" aria-label="Mobile navigation">{navigation.map(n => <a key={n} href={`#${n.toLowerCase()}`} className="nav-link" onClick={() => setMenuOpen(false)}>{n}</a>)}</nav>}</header>
+    </div>{menuOpen && <nav className="container mobile-nav" aria-label="Mobile navigation">{navigation.map(n => <a key={n} href={`#${n.toLowerCase()}`} className={`nav-link${active === n ? ' active' : ''}`} aria-current={active === n ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{n}</a>)}</nav>}</header>
     <main>
       <section id="home" className="hero"><div className="container">
         <div className="hero-meta"><div className="meta-label"><GraduationCap size={14} /><span>B.Sc Artificial Intelligence</span><span className="desktop-meta meta-divider">/</span><span className="desktop-meta">Bhimavaram, India</span></div><Socials /></div>
@@ -150,9 +182,7 @@ function Portfolio() {
         <p>I have knowledge of Python, Java, C programming and MongoDB. I am interested in software development, Artificial Intelligence, databases and problem-solving.</p>
         <p>I enjoy participating in technical activities, developing projects and learning new technologies. My career goal is to become a skilled software developer and contribute to innovative technology solutions.</p>
         <ResumeButton onView={openResumePreview} />{!documents.resume && <div className="file-pending">Original resume awaiting upload</div>}
-      </div><div className="info-grid">{([
-        [GraduationCap, 'Education', 'B.Sc Artificial Intelligence'], [BrainCircuit, 'College', 'Aditya Degree College'], [MapPin, 'Location', 'Bhimavaram'], [BriefcaseBusiness, 'Career Goal', 'Software Developer'],
-      ] as const).map(([Icon,label,value], i) => <div className="info-card" key={label}><IconTile icon={Icon} sky={i % 2 === 1} /><small>{label}</small><h3>{value}</h3></div>)}</div></div></section>
+      </div><div className="info-grid">{aboutCards.map(card => <AboutInfoCard key={card.label} card={card} />)}</div></div></section>
       <section id="education" className="section section-tinted"><div className="container">
         <SectionHeading label="My academic journey" title="My Education" description="A foundation in learning. A future in technology." center />
         <div className="education-grid">{[
@@ -197,6 +227,7 @@ function Portfolio() {
       </div><form className="contact-form" onSubmit={submitContact}><div className="form-row"><div className="form-field"><label htmlFor="name">Full Name</label><Input name="name" id="name" required maxLength={100} autoComplete="name" placeholder="Your name" /></div><div className="form-field"><label htmlFor="email">Email Address</label><Input name="email" id="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" /></div></div><div className="form-field"><label htmlFor="subject">Subject</label><Input name="subject" id="subject" required maxLength={200} placeholder="What would you like to discuss?" /></div><div className="form-field"><label htmlFor="message">Message</label><Textarea name="message" id="message" required maxLength={5000} placeholder="Hi Sravani, ..." /></div><Button type="submit" className="w-full h-11">Send Message<Send /></Button><p className="email-note">Opens your email app with your message. Send it there to get in touch.</p>{emailStatus && <p className="email-note" role="status">{emailStatus}</p>}</form></div></section>
     </main>
     <footer className="footer"><div className="container"><div className="footer-top"><div><a className="logo" href="#home"><span className="logo-mark">KS</span>Kollati Sravani</a><p>B.Sc Artificial Intelligence Student | Aspiring Software Developer</p></div><Socials /></div><div className="footer-bottom"><span>© 2026 Kollati Sravani. All Rights Reserved.</span><span className="inline-flex items-center gap-1">Made with curiosity & <Heart size={10} className="text-primary" /></span></div></div></footer>
+    </div>
     <Dialog open={previewDoc !== null} onOpenChange={open => { if (!open) { setPreviewDoc(null); setDocError(''); } }}><DialogContent className="doc-viewer">
       {previewDoc && <>
         <DialogHeader className="doc-viewer-header"><DialogTitle>{previewDoc.title}</DialogTitle><DialogDescription>{previewDoc.subtitle}</DialogDescription></DialogHeader>
@@ -205,5 +236,5 @@ function Portfolio() {
       </>}
     </DialogContent></Dialog>
     {showTop && <Button asChild size="icon" variant="outline" className="back-top"><a href="#home" aria-label="Back to top" title="Back to top"><ArrowUp /></a></Button>}
-  </>;
+  </div>;
 }

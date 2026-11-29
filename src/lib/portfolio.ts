@@ -1,4 +1,8 @@
 import photoAsset from '@/assets/sravani.jpg.asset.json';
+import aiEducationAsset from '@/assets/about/artificial-intelligence.png.asset.json';
+import collegeCampusAsset from '@/assets/about/aditya-degree-college.png.asset.json';
+import bhimavaramSceneAsset from '@/assets/about/bhimavaram-landmark.png.asset.json';
+import softwareDeveloperAsset from '@/assets/about/software-developer-photo.png.asset.json';
 import resumeAsset from '@/assets/sravani-resume.pdf.asset.json';
 import resumePreviewAsset from '@/assets/sravani-resume-preview.jpg.asset.json';
 import businessEmailPdf from '@/assets/certificates/business-email.pdf.asset.json';
@@ -27,6 +31,13 @@ export const documents: { photo: string | null; resume: string | null; resumePre
   resumePreview: resumePreviewAsset.url,
   ticTacToe: 'https://github.com/sravanikollati21-bot/tic-tac-toe-ai-game',
 };
+export const aboutCards = [
+  { label: 'Education', value: 'B.Sc Artificial Intelligence', image: aiEducationAsset.url, alt: 'Artificial Intelligence learning with a robot and laptop', uploadLabel: null },
+  { label: 'College', value: 'Aditya Degree College', image: collegeCampusAsset.url, alt: 'Aditya Degree College campus', uploadLabel: 'Change Aditya Degree College photo' },
+  { label: 'Location', value: 'Bhimavaram', image: bhimavaramSceneAsset.url, alt: 'I Love Bhimavaram landmark', uploadLabel: 'Change Bhimavaram photo' },
+  { label: 'Career Goal', value: 'Software Developer', image: softwareDeveloperAsset.url, alt: 'Software developer working at a computer', uploadLabel: null },
+];
+
 export const certificates: { name: string; issuer: string; date: string; url: string | null; preview: string | null }[] = [
   { name: 'Business Email', issuer: 'HP LIFE', date: '20 June 2025', url: businessEmailPdf.url, preview: businessEmailPreview.url },
   { name: 'Effective Business Presentations', issuer: 'HP LIFE', date: '26 June 2025', url: effectivePresentationsPdf.url, preview: effectivePresentationsPreview.url },
