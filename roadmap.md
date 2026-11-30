@@ -12,5 +12,10 @@
 - [x] Use the four newly uploaded images for the Aditya Degree College, Bhimavaram, AI, and Software Developer About cards; retain college/location photo pickers.
 - [x] Verify sidebar navigation, image replacement, responsiveness, and existing tests.
 - [ ] Add a responsive sticky navigation bar and animated professional typing roles.
-- [ ] Add authentic project screenshots, one-page resume actions, and an honest learning journey.
+- [ ] Finish authentic project screenshots and one-page resume actions from the earlier polish request (deferred to a follow-up).
 - [ ] Add subtle scroll reveals, improve loading performance, and verify desktop/mobile flows.
+- [x] Remove My Learning Journey and Continuous Development from Achievements.
+- [ ] Add the requested new achievement after Sravani clarifies what “debt” means.
+- [ ] Transform the existing portfolio with a premium light design, profile-led introduction, skill cards, featured project details, education timeline, team strengths, resume section, social cards, and scroll progress.
+- [ ] Preserve verified originals while clarifying conflicting education scores and unavailable new certificate originals.
+- [ ] Verify the redesigned portfolio, downloads, navigation, links, and desktop/mobile layouts.

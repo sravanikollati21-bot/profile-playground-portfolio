@@ -42,6 +42,25 @@ export const documents: {
   portfolioScreenshot: null,
 };
 export const typingRoles = ['Software Developer', 'Python Programmer', 'AI Student'] as const;
+export const skillGroups = [
+  { title: 'Programming', icon: 'code', items: ['Python', 'C', 'Java'] },
+  { title: 'Databases', icon: 'database', items: ['SQL', 'MySQL', 'MongoDB'] },
+  { title: 'Developer Tools', icon: 'tools', items: ['VS Code', 'Git', 'GitHub'] },
+  { title: 'Knowledge', icon: 'brain', items: ['Artificial Intelligence', 'Machine Learning Fundamentals', 'Data Science Fundamentals'] },
+] as const;
+export const education = [
+  { title: 'B.Sc. Artificial Intelligence', college: 'Aditya Degree College, Bhimavaram', board: 'Adikavi Nannaya University', score: '8.5', metric: 'CGPA', status: 'Currently pursuing', period: '2024–2027' },
+  { title: 'Intermediate (MPC)', college: 'Baskara Junior College, Narsapur', board: 'Board of Intermediate Education', score: '87%', metric: 'Percentage', status: 'Higher secondary education', period: null },
+  { title: 'SSC', college: 'Mission High School, Narsapur', board: 'Board of Secondary Education', score: '75', metric: 'CGPA', status: 'Secondary education', period: null },
+] as const;
+export const teamStrengths = [
+  { title: 'Logical Thinking', description: 'A thoughtful, structured approach to understanding a problem.' },
+  { title: 'Problem-Solving', description: 'Breaking challenges into smaller, practical steps.' },
+  { title: 'Programming Knowledge', description: 'A foundation in Python, C and Java, applied through projects.' },
+  { title: 'Continuous Learning', description: 'Building knowledge through coursework, certifications and practice.' },
+  { title: 'Team Collaboration', description: 'Clear communication, responsibility and a willingness to contribute.' },
+  { title: 'Curiosity for Technology', description: 'An interest in AI and the possibilities of emerging technologies.' },
+] as const;
 export const learningJourney = [
   { step: '01', title: 'A Foundation in Science', description: 'Completed SSC at Mission High School and Intermediate (MPC) at Baskara Junior College, building a strong academic foundation.' },
   { step: '02', title: 'Specialising in Artificial Intelligence', description: 'Currently pursuing B.Sc Artificial Intelligence at Aditya Degree College, Bhimavaram, with a CGPA of 8.5.' },

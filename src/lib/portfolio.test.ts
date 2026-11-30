@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { certificates, createContactEmail, documents, learningJourney, profile, typingRoles } from './portfolio';
+import { certificates, createContactEmail, documents, education, learningJourney, profile, skillGroups, typingRoles } from './portfolio';
 describe('Portfolio authenticity and contact', () => {
+  it('includes the newly supplied skills without removing the original database skill', () => {
+    expect(skillGroups.find(group => group.title === 'Databases')?.items).toEqual(['SQL', 'MySQL', 'MongoDB']);
+    expect(skillGroups.find(group => group.title === 'Developer Tools')?.items).toEqual(['VS Code', 'Git', 'GitHub']);
+    expect(skillGroups.find(group => group.title === 'Programming')?.items).toEqual(['Python', 'C', 'Java']);
+  });
+  it('uses the supplied degree years while retaining original marks pending clarification', () => {
+    expect(education[0]?.period).toBe('2024–2027');
+    expect(education[0]?.score).toBe('8.5');
+    expect(education[1]?.score).toBe('87%');
+    expect(education[2]?.score).toBe('75');
+  });
   it('shows the uploaded original photograph and does not invent the missing files or project repository', () => {
     expect(documents.photo).toBe('/__l5e/assets-v1/45915ef3-4485-4244-b31d-3c4913d632b1/sravani.jpg');
     expect(documents.ticTacToe).toBe('https://github.com/sravanikollati21-bot/tic-tac-toe-ai-game');
