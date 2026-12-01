@@ -6,6 +6,7 @@ import softwareDeveloperAsset from '@/assets/about/software-developer-photo.png.
 import resumeAsset from '@/assets/sravani-resume.pdf.asset.json';
 import resumePreviewAsset from '@/assets/sravani-resume-preview.jpg.asset.json';
 import ticTacToeScreenshotAsset from '@/assets/projects/tic-tac-toe-ai-game.webp.asset.json';
+import portfolioScreenshotAsset from '@/assets/projects/portfolio-home.webp.asset.json';
 import businessEmailPdf from '@/assets/certificates/business-email.pdf.asset.json';
 import businessEmailPreview from '@/assets/certificates/business-email-preview.jpg.asset.json';
 import effectivePresentationsPdf from '@/assets/certificates/effective-presentations.pdf.asset.json';
@@ -39,7 +40,7 @@ export const documents: {
   resumePreview: resumePreviewAsset.url,
   ticTacToe: 'https://github.com/sravanikollati21-bot/tic-tac-toe-ai-game',
   ticTacToeScreenshot: ticTacToeScreenshotAsset.url,
-  portfolioScreenshot: null,
+   portfolioScreenshot: portfolioScreenshotAsset.url,
 };
 export const typingRoles = ['Software Developer', 'Python Programmer', 'AI Student'] as const;
 export const skillGroups = [

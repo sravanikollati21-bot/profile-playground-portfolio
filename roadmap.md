@@ -11,11 +11,12 @@
 - [x] Replace desktop top navigation with a fixed, active-section left sidebar; retain mobile menu.
 - [x] Use the four newly uploaded images for the Aditya Degree College, Bhimavaram, AI, and Software Developer About cards; retain college/location photo pickers.
 - [x] Verify sidebar navigation, image replacement, responsiveness, and existing tests.
-- [ ] Add a responsive sticky navigation bar and animated professional typing roles.
-- [ ] Finish authentic project screenshots and one-page resume actions from the earlier polish request (deferred to a follow-up).
-- [ ] Add subtle scroll reveals, improve loading performance, and verify desktop/mobile flows.
+- [x] Add a responsive sticky navigation bar and animated professional typing roles.
+- [x] Finish authentic project screenshots and one-page resume actions from the earlier polish request.
+- [x] Add subtle scroll reveals, improve loading performance, and verify desktop/mobile flows.
 - [x] Remove My Learning Journey and Continuous Development from Achievements.
 - [ ] Add the requested new achievement after Sravani clarifies what “debt” means.
-- [ ] Transform the existing portfolio with a premium light design, profile-led introduction, skill cards, featured project details, education timeline, team strengths, resume section, social cards, and scroll progress.
-- [ ] Preserve verified originals while clarifying conflicting education scores and unavailable new certificate originals.
-- [ ] Verify the redesigned portfolio, downloads, navigation, links, and desktop/mobile layouts.
+- [x] Transform the existing portfolio with a premium light design, profile-led introduction, skill cards, featured project details, education timeline, team strengths, resume section, social cards, and scroll progress.
+- [x] Preserve verified originals and retain Mission High School 75 as confirmed.
+- [ ] Add Python Essentials 2 and SQL certificates when original PDFs are supplied.
+- [x] Verify the redesigned portfolio, downloads, navigation, links, and desktop/mobile layouts.
