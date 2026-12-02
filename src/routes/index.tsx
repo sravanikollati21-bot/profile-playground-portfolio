@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { ArrowUp, ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, Menu, X, MapPin, GraduationCap, Code2, BrainCircuit, Database, FileText, FileSpreadsheet, Presentation, Check, Award, Trophy, Bug, BookOpen, Pencil, Music, Phone, Send, Heart, Monitor, Users, Lightbulb, Target, Compass, Copy, type LucideIcon } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, ArrowRight, ArrowDown, Download, Github, Linkedin, Mail, Menu, X, MapPin, GraduationCap, Code2, BrainCircuit, Database, FileText, FileSpreadsheet, Presentation, Check, Award, Trophy, Bug, BookOpen, Pencil, Music, Phone, Send, Heart, Monitor, Users, Lightbulb, Target, Compass, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -153,13 +153,6 @@ function Portfolio() {
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const [emailStatus, setEmailStatus] = useState('');
   const [composeUrl, setComposeUrl] = useState<string | null>(null);
-  const [copyStatus, setCopyStatus] = useState('');
-  async function copyLinkedIn() {
-    try {
-      await navigator.clipboard.writeText(profile.linkedin);
-      setCopyStatus('LinkedIn link copied.');
-    } catch { setCopyStatus(`LinkedIn: ${profile.linkedin}`); }
-  }
   const [previewDoc, setPreviewDoc] = useState<PreviewDoc | null>(null);
   const [docDownloading, setDocDownloading] = useState(false);
   const [docError, setDocError] = useState('');
@@ -289,8 +282,6 @@ function Portfolio() {
         <div className="contact-detail"><IconTile icon={Phone} sky /><div><small>Phone</small><a href="tel:+919848624402">{profile.phone}</a></div></div>
         <div className="contact-detail"><IconTile icon={MapPin} /><div><small>Location</small><span className="text-xs font-semibold">Bhimavaram, India</span></div></div>
         <div className="contact-socials">{([[Linkedin,'LinkedIn','Connect professionally',profile.linkedin],[Github,'GitHub','Explore my code',profile.github],[Mail,'Email','Start a conversation',createGmailCompose()]] as const).map(([Icon, label, text, href]) => <Button asChild variant="outline" className="social-card" key={label}><a href={href} target="_blank" rel="noopener noreferrer"><Icon size={19} /><span><strong>{label}</strong><small>{text}</small></span><ArrowUpRight size={14} /></a></Button>)}</div>
-        <div className="flex items-center gap-2 mt-3"><Button type="button" variant="outline" size="icon" onClick={copyLinkedIn} aria-label="Copy LinkedIn link" title="Copy LinkedIn link"><Copy size={16} /></Button><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline">linkedin.com/in/sravani-kollati-7684a141a/</a></div>
-        {copyStatus && <p className="email-note break-all" role="status">{copyStatus}</p>}
       </div><form className="contact-form" onSubmit={submitContact}><div className="form-row"><div className="form-field"><label htmlFor="name">Full Name</label><Input name="name" id="name" required maxLength={100} autoComplete="name" placeholder="Your name" /></div><div className="form-field"><label htmlFor="email">Email Address</label><Input name="email" id="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" /></div></div><div className="form-field"><label htmlFor="subject">Subject</label><Input name="subject" id="subject" required maxLength={200} placeholder="What would you like to discuss?" /></div><div className="form-field"><label htmlFor="message">Message</label><Textarea name="message" id="message" required maxLength={5000} placeholder="Hi Sravani, ..." /></div><Button type="submit" className="w-full h-11">Send Message<Send /></Button><p className="email-note">Opens Gmail in a new tab. Send your message there.</p>{emailStatus && <p className="email-note" role="status">{emailStatus}</p>}{composeUrl && <Button asChild variant="outline" className="mt-2"><a href={composeUrl} target="_blank" rel="noopener noreferrer"><Mail />Open message in Gmail<ArrowUpRight /></a></Button>}</form></div></section>
     </main>
     <footer className="footer"><div className="container"><div className="footer-top"><div><a className="logo" href="#home"><span className="logo-mark">KS</span>Kollati Sravani</a><p>B.Sc Artificial Intelligence Student | Aspiring Software Developer</p></div><Socials /></div><div className="footer-bottom"><span>© 2026 Kollati Sravani. All Rights Reserved.</span><span className="inline-flex items-center gap-1">Made with curiosity & <Heart size={10} className="text-primary" /></span></div></div></footer>

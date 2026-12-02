@@ -33,7 +33,7 @@ use the editor.
 - Keep the portfolio as a single scrolling index route with section anchors because the brief explicitly requires scrolling navigation.
 - Store editable personal details, document URLs, and project URLs in the browser-safe portfolio module; unavailable originals remain null to prevent fabricated downloads and links.
 - Contact uses a validated Gmail compose handoff in a new tab with a retry link, never a delivery claim; web compose avoids iframe mailto restrictions and requires the visitor to send in Gmail.
-- Keep external profile links in new tabs and offer a copyable LinkedIn URL because provider or preview restrictions cannot be bypassed by the portfolio.
+- Keep external profile and email links as direct new-tab anchors; provider or editor-preview restrictions cannot be bypassed by changing working links.
 - Keep the TanStack Start runtime and deployment configuration; do not replace the platform framework for another hosting provider.
 - Portrait selection uses session-only object URLs, not shared profile writes, so public visitors cannot permanently change the owner's photo.
 - Document previews open in an in-page dialog and downloads fetch the original PDF blob directly because asset CDN CSP blocks Chrome's inline PDF viewer.
