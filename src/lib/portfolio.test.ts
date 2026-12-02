@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { certificates, createContactEmail, documents, education, learningJourney, profile, skillGroups, typingRoles } from './portfolio';
+import { certificates, createContactEmail, createGmailCompose, documents, education, learningJourney, profile, skillGroups, typingRoles } from './portfolio';
 describe('Portfolio authenticity and contact', () => {
+  it('opens web email addressed to Sravani with the complete validated message', () => {
+    const url = new URL(createGmailCompose({ name: 'Recruiter', email: 'recruiter@example.com', subject: 'Internship & interview', message: 'Hello Sravani!\nPython + AI' }));
+    expect(url.origin).toBe('https://mail.google.com');
+    expect(url.searchParams.get('to')).toBe('sravanikollati21@gmail.com');
+    expect(url.searchParams.get('su')).toBe('Internship & interview');
+    expect(url.searchParams.get('body')).toBe('Hello Sravani!\nPython + AI\n\nFrom: Recruiter\nEmail: recruiter@example.com');
+    expect(() => createGmailCompose({ name: 'Recruiter', email: 'invalid', subject: 'Job', message: 'Hello' })).toThrow();
+  });
   it('includes the newly supplied skills without removing the original database skill', () => {
     expect(skillGroups.find(group => group.title === 'Databases')?.items).toEqual(['SQL', 'MySQL', 'MongoDB']);
     expect(skillGroups.find(group => group.title === 'Developer Tools')?.items).toEqual(['VS Code', 'Git', 'GitHub']);

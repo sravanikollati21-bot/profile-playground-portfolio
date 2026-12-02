@@ -93,3 +93,12 @@ export function createContactEmail(input: { name: string; email: string; subject
   }
   return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`)}`;
 }
+export function createGmailCompose(input?: { name: string; email: string; subject: string; message: string }) {
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: profile.email });
+  if (input) {
+    const validatedEmail = new URL(createContactEmail(input));
+    params.set('su', validatedEmail.searchParams.get('subject') ?? '');
+    params.set('body', validatedEmail.searchParams.get('body') ?? '');
+  }
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
