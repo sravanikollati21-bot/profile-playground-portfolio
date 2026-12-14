@@ -5,6 +5,8 @@ import bhimavaramSceneAsset from '@/assets/about/bhimavaram-landmark.png.asset.j
 import softwareDeveloperAsset from '@/assets/about/software-developer-photo.png.asset.json';
 import resumeAsset from '@/assets/sravani-resume.pdf.asset.json';
 import resumePreviewAsset from '@/assets/sravani-resume-preview.jpg.asset.json';
+import portfolioResumeAsset from '@/assets/kollati-sravani-portfolio-resume.pdf.asset.json';
+import portfolioResumePreviewAsset from '@/assets/kollati-sravani-portfolio-resume-preview.jpg.asset.json';
 import ticTacToeScreenshotAsset from '@/assets/projects/tic-tac-toe-ai-game.webp.asset.json';
 import portfolioScreenshotAsset from '@/assets/projects/portfolio-home.webp.asset.json';
 import businessEmailPdf from '@/assets/certificates/business-email.pdf.asset.json';
@@ -31,6 +33,8 @@ export const documents: {
   photo: string | null;
   resume: string | null;
   resumePreview: string | null;
+  portfolioResume: string;
+  portfolioResumePreview: string;
   ticTacToe: string | null;
   ticTacToeScreenshot: string | null;
   portfolioScreenshot: string | null;
@@ -38,6 +42,8 @@ export const documents: {
   photo: photoAsset.url,
   resume: resumeAsset.url,
   resumePreview: resumePreviewAsset.url,
+  portfolioResume: portfolioResumeAsset.url,
+  portfolioResumePreview: portfolioResumePreviewAsset.url,
   ticTacToe: 'https://github.com/sravanikollati21-bot/tic-tac-toe-ai-game',
   ticTacToeScreenshot: ticTacToeScreenshotAsset.url,
    portfolioScreenshot: portfolioScreenshotAsset.url,

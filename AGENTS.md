@@ -37,5 +37,6 @@ use the editor.
 - Keep the TanStack Start runtime and deployment configuration; do not replace the platform framework for another hosting provider.
 - Portrait selection uses session-only object URLs, not shared profile writes, so public visitors cannot permanently change the owner's photo.
 - Document previews open in an in-page dialog and downloads fetch the original PDF blob directly because asset CDN CSP blocks Chrome's inline PDF viewer.
+- Portfolio resume PDFs are rendered offline from verified portfolio data with scripts/generate-portfolio-resume.py and published as static assets; retain the uploaded original separately to preserve document authenticity.
 - Keep education, skill groups and team-strength content in the browser-safe portfolio module so verified facts remain reusable and independently testable.
 - Use a native progress element updated through a ref for scroll progress so scrolling does not rerender the full portfolio.

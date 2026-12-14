@@ -84,20 +84,20 @@ function TypingRoles() {
   }, []);
   return <span className="typing-role" aria-label={typingRoles.join(', ')}><span aria-hidden="true">{displayed}<span className="typing-caret" /></span></span>;
 }
-function ResumeButton({ onView, compact = false }: { onView: () => void; compact?: boolean }) {
+function ResumeButton({ onView, compact = false, original = false }: { onView: () => void; compact?: boolean; original?: boolean }) {
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState('');
   async function downloadResume() {
-    const url = documents.resume;
+    const url = original ? documents.resume : documents.portfolioResume;
     if (!url || downloading) return;
     setDownloading(true);
     setError('');
     try {
-      await downloadPdfFile(url, 'Kollati-Sravani-Resume.pdf');
+      await downloadPdfFile(url, original ? 'Kollati-Sravani-Original-Resume.pdf' : 'Kollati-Sravani-Portfolio-Resume.pdf');
     } catch { setError('Could not download the resume. Please try again.'); }
     finally { setDownloading(false); }
   }
-  return documents.resume ? <div className="resume-actions">{!compact && <Button type="button" variant="outline" onClick={onView}><FileText />View Resume</Button>}<Button type="button" variant="outline" disabled={downloading} onClick={downloadResume}><Download />{downloading ? 'Downloading…' : 'Download Resume'}</Button>{!compact && <span className="resume-format">One page · PDF</span>}{error && <p role="status" className="file-pending">{error}</p>}</div> : <Button variant="outline" disabled title="Original resume not yet uploaded"><Download />Download Resume</Button>;
+  return <div className="resume-actions">{!compact && <Button type="button" variant="outline" onClick={() => onView()}><FileText />{original ? 'View Original Resume' : 'View Resume'}</Button>}<Button type="button" variant="outline" disabled={downloading} onClick={downloadResume}><Download />{downloading ? 'Downloading…' : original ? 'Download Original Resume' : 'Download Resume'}</Button>{!compact && <span className="resume-format">{original ? 'Uploaded original · PDF' : 'Portfolio profile · One page · PDF'}</span>}{error && <p role="status" className="file-pending">{error}</p>}</div>;
 }
 function PortraitPicker() {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -156,10 +156,11 @@ function Portfolio() {
   const [previewDoc, setPreviewDoc] = useState<PreviewDoc | null>(null);
   const [docDownloading, setDocDownloading] = useState(false);
   const [docError, setDocError] = useState('');
-  function openResumePreview() {
-    if (!documents.resume) return;
+  function openResumePreview(original = false) {
+    const pdfUrl = original ? documents.resume : documents.portfolioResume;
+    if (!pdfUrl) return;
     setDocError('');
-    setPreviewDoc({ title: 'Kollati Sravani — Resume', subtitle: 'B.Sc Artificial Intelligence Student | Aspiring Software Developer', preview: documents.resumePreview, pdfUrl: documents.resume, filename: 'Kollati-Sravani-Resume.pdf' });
+    setPreviewDoc({ title: original ? 'Kollati Sravani — Original Resume' : 'Kollati Sravani — Resume', subtitle: 'B.Sc Artificial Intelligence Student | Aspiring Software Developer', preview: original ? documents.resumePreview : documents.portfolioResumePreview, pdfUrl, filename: original ? 'Kollati-Sravani-Original-Resume.pdf' : 'Kollati-Sravani-Portfolio-Resume.pdf' });
   }
   async function downloadPreviewDoc() {
     if (!previewDoc || docDownloading) return;
@@ -274,7 +275,7 @@ function Portfolio() {
         <SectionHeading label="07 / Why work with me" title="What I Bring to Your Team" description="A thoughtful approach, a willingness to learn and the motivation to contribute." />
         <div className="team-grid">{teamStrengths.map((item, i) => { const Icon = [Lightbulb, Target, Code2, BookOpen, Users, Compass][i] ?? Lightbulb; return <article className="team-item" key={item.title}><IconTile icon={Icon} sky={i % 2 === 1} /><div><h3>{item.title}</h3><p>{item.description}</p></div></article>; })}</div>
       </div></section>
-      <section id="resume" className="section resume-section" data-reveal><div className="container resume-layout"><div><span className="eyebrow">08 / The essentials, in one page</span><h2>Get to know my potential.</h2><p>My education, skills and projects, together in a one-page resume.</p><ResumeButton onView={openResumePreview} /></div>{documents.resumePreview && <Button variant="ghost" className="resume-paper" onClick={openResumePreview} aria-label="Preview Sravani’s one-page resume"><img src={documents.resumePreview} alt="Kollati Sravani’s original one-page resume" width="1240" height="1754" loading="lazy" decoding="async" /><span><FileText size={14} />Kollati Sravani · Resume<ArrowUpRight size={14} /></span></Button>}</div></section>
+      <section id="resume" className="section resume-section" data-reveal><div className="container resume-layout"><div><span className="eyebrow">08 / The essentials, in one page</span><h2>Get to know my potential.</h2><p>My profile, education, skills, certificates and projects, together in a one-page resume.</p><ResumeButton onView={openResumePreview} /><div className="mt-4"><ResumeButton original onView={() => openResumePreview(true)} /></div></div>{documents.portfolioResumePreview && <Button variant="ghost" className="resume-paper" onClick={() => openResumePreview()} aria-label="Preview Sravani’s one-page resume"><img src={documents.portfolioResumePreview} alt="Kollati Sravani’s portfolio-based one-page resume" width="1240" height="1754" loading="lazy" decoding="async" /><span><FileText size={14} />Kollati Sravani · Resume<ArrowUpRight size={14} /></span></Button>}</div></section>
       <section id="contact" className="section section-tinted" data-reveal><div className="container contact-grid"><div className="contact-panel">
         <SectionHeading label="09 / Let’s start a conversation" title="Let’s Connect" />
         <p className="contact-intro">I'm always interested in learning new technologies, connecting with professionals and exploring opportunities in software development.</p><span className="contact-availability"><span className="status-dot" />Open to internships & learning opportunities</span>

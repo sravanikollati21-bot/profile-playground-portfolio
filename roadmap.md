@@ -1,4 +1,5 @@
 # Portfolio roadmap
+- [x] Add and verify a downloadable one-page portfolio-based PDF resume while keeping the uploaded original.
 - [x] Remove the LinkedIn copy fallback and retain direct LinkedIn and Gmail links like GitHub; verify new-tab destinations.
 - [x] Check LinkedIn external navigation and replace blocked email handoffs with Gmail compose plus a LinkedIn copy fallback; verify message contents, clipboard and mobile layout.
 - [x] Build all portfolio sections, mobile navigation, animations, and contact email handoff.
