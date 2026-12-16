@@ -23,7 +23,7 @@ describe('Portfolio authenticity and contact', () => {
   it('shows the uploaded original photograph and does not invent the missing files or project repository', () => {
     expect(documents.photo).toBe('/__l5e/assets-v1/45915ef3-4485-4244-b31d-3c4913d632b1/sravani.jpg');
     expect(documents.ticTacToe).toBe('https://github.com/sravanikollati21-bot/tic-tac-toe-ai-game');
-    expect(documents.ticTacToeScreenshot).toBe('/__l5e/assets-v1/65996eac-6e21-43f3-b812-d646b4742534/tic-tac-toe-ai-game.webp');
+    expect(documents.ticTacToeScreenshot).toBe('/__l5e/assets-v1/fe7f81ae-654b-46bb-b123-4a6f50cff081/tic-tac-toe-sravani.webp');
     const linked = certificates.filter(c => c.url !== null);
     expect(linked).toHaveLength(6);
     expect(linked.every(c => c.url?.startsWith('/__l5e/assets-v1/') && c.url.endsWith('.pdf'))).toBe(true);

@@ -40,3 +40,4 @@ use the editor.
 - Portfolio resume PDFs are rendered offline from verified portfolio data with scripts/generate-portfolio-resume.py and published as static assets; retain the uploaded original separately to preserve document authenticity.
 - Keep education, skill groups and team-strength content in the browser-safe portfolio module so verified facts remain reusable and independently testable.
 - Use a native progress element updated through a ref for scroll progress so scrolling does not rerender the full portfolio.
+- Capture Tic Tac Toe project screenshots from the actual Tkinter game with the supplied player.png loaded, rather than synthesizing game UI or the owner's face.

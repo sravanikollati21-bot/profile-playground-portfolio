@@ -7,7 +7,7 @@ import resumeAsset from '@/assets/sravani-resume.pdf.asset.json';
 import resumePreviewAsset from '@/assets/sravani-resume-preview.jpg.asset.json';
 import portfolioResumeAsset from '@/assets/kollati-sravani-portfolio-resume.pdf.asset.json';
 import portfolioResumePreviewAsset from '@/assets/kollati-sravani-portfolio-resume-preview.jpg.asset.json';
-import ticTacToeScreenshotAsset from '@/assets/projects/tic-tac-toe-ai-game.webp.asset.json';
+import ticTacToeScreenshotAsset from '@/assets/projects/tic-tac-toe-sravani.webp.asset.json';
 import portfolioScreenshotAsset from '@/assets/projects/portfolio-home.webp.asset.json';
 import businessEmailPdf from '@/assets/certificates/business-email.pdf.asset.json';
 import businessEmailPreview from '@/assets/certificates/business-email-preview.jpg.asset.json';
